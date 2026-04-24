@@ -1,0 +1,49 @@
+package lab10.task1.client;
+
+import java.util.Objects;
+
+public class RequestResponse {
+
+    public String host; //request
+    public int port; //request
+    public String response; //response
+
+    public RequestResponse(String host, int port) {
+        this.host = host;
+        this.port = port;
+    }
+
+    public String getHost() {
+        return host;
+    }
+
+    public int getPort() {
+        return port;
+    }
+
+    public String getResponse() {
+        return response;
+    }
+
+    public void setResponse(String response) {
+        this.response = response;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof RequestResponse) {
+            RequestResponse lookup = (RequestResponse) obj;
+            if (host.equals(lookup.host) && port == lookup.port) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int hashCode() {
+        int hash = 7;
+        hash = 97 * hash + Objects.hashCode(this.host);
+        hash = 97 * hash + this.port;
+        return hash;
+    }
+}
